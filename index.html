@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Casa Brisamar Carneiros | Temporada em Tamandaré - PE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --sand: #f5f1ea;
+      --deep: #12353b;
+      --ink: #1b2223;
+      --muted: #5a6466;
+      --accent: #1d6b72;
+      --gold: #c49a45;
+      --radius-card: 20px;
+      --radius-organic: 120px 24px 24px 24px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      line-height: 1.6;
+    }
+
+    h1, h2, h3, h4 {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-weight: 600;
+      line-height: 1.1;
+    }
+
+    h1 { font-size: clamp(2.4rem, 5vw, 4.2rem); }
+    h2 { font-size: clamp(2rem, 3.6vw, 3rem); }
+
+    .container { width: min(1160px, 92%); margin: 0 auto; }
+    .section { padding: 84px 0; }
+    .section--sand { background: var(--sand); }
+    .section--deep { background: var(--deep); color: #f6f4ef; }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+    .eyebrow--gold { color: var(--gold); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 13px 24px;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 600;
+      border: 0;
+      cursor: pointer;
+    }
+    .btn--primary { background: var(--accent); color: #fff; }
+    .btn--ghost { background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.45); }
+    .btn--full { width: 100%; }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255,255,255,0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #e7e2d8;
+    }
+    .topbar__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 74px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 600; }
+    .brand__logo { height: 42px; width: 42px; object-fit: cover; border-radius: 50%; }
+    .nav { display: flex; gap: 22px; }
+    .nav a { text-decoration: none; color: var(--ink); font-size: 0.94rem; }
+
+    .hero {
+      position: relative;
+      min-height: 76vh;
+      display: grid;
+      align-items: end;
+      padding: 64px 0;
+      background: url("assets/capa.jpg") center/cover no-repeat, var(--deep);
+      color: #fff;
+    }
+    .hero__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(12,24,27,0.28) 0%, rgba(12,24,27,0.76) 100%);
+    }
+    .hero__content { position: relative; max-width: 720px; }
+    .hero__subtitle { margin: 16px 0 24px; font-size: 1.08rem; opacity: 0.95; }
+    .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    .split { display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+    .collage { position: relative; }
+    .collage__main { width: 100%; height: 430px; object-fit: cover; background: #e6dfd3; }
+    .collage__inset {
+      position: absolute;
+      right: -18px;
+      bottom: -24px;
+      width: 54%;
+      height: 220px;
+      object-fit: cover;
+      border: 6px solid var(--sand);
+      background: #e6dfd3;
+    }
+    .rounded-organic { border-radius: var(--radius-organic); }
+    .rounded-card { border-radius: var(--radius-card); }
+    .split__text p { margin-top: 14px; color: var(--muted); }
+    .text-link { display: inline-block; margin-top: 18px; color: var(--accent); font-weight: 600; text-decoration: none; }
+
+    .amenities {
+      margin-top: 64px;
+      padding-top: 28px;
+      border-top: 1px solid #dfd8ca;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+    }
+    .amenity span { display: block; color: var(--muted); font-size: 0.9rem; }
+
+    .section__head { max-width: 640px; margin-bottom: 36px; }
+    .section__head p { color: var(--muted); margin-top: 10px; }
+    .section__head--light p { color: #d8e2e4; }
+
+    .bento { display: grid; grid-template-columns: 1.4fr 1fr; gap: 18px; }
+    .bento__item { position: relative; overflow: hidden; min-height: 260px; background: #ece7de; }
+    .bento__wide { grid-row: span 2; min-height: 538px; }
+    .bento__item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .bento__item figcaption {
+      position: absolute;
+      left: 16px;
+      bottom: 16px;
+      background: rgba(18,34,37,0.78);
+      color: #fff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.88rem;
+    }
+
+    .cards-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+    .media-card { background: #fff; border-radius: var(--radius-card); overflow: hidden; }
+    .media-card img { width: 100%; height: 240px; object-fit: cover; display: block; background: #e6dfd3; }
+    .media-card__body { padding: 18px; }
+    .media-card__body p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+
+    .deep-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 18px; }
+    .deep-grid__hero { width: 100%; height: 460px; object-fit: cover; display: block; background: #1c4a52; }
+    .deep-grid__side { display: grid; gap: 18px; }
+    .deep-grid__side img { width: 100%; height: 221px; object-fit: cover; display: block; background: #1c4a52; }
+
+    .booking-box {
+      background: var(--sand);
+      border-radius: 28px;
+      padding: 36px;
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 36px;
+      align-items: center;
+    }
+    .booking-box__img { width: 100%; height: 420px; object-fit: cover; display: block; background: #e6dfd3; }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 20px 0; }
+    label { display: flex; flex-direction: column; gap: 6px; font-size: 0.88rem; font-weight: 500; }
+    input, select {
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #d5cec0;
+      background: #fff;
+      font-family: inherit;
+    }
+
+    .faq-layout { display: grid; grid-template-columns: 0.85fr 1.3fr; gap: 40px; align-items: start; }
+    .faq-list details { border-bottom: 1px solid #ddd5c7; padding: 18px 0; }
+    .faq-list summary { cursor: pointer; font-weight: 600; list-style: none; }
+    .faq-list p { margin-top: 10px; color: var(--muted); }
+
+    .guide-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .guide-card { position: relative; border-radius: var(--radius-card); overflow: hidden; height: 320px; text-decoration: none; color: #fff; background: var(--deep); }
+    .guide-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .guide-card__overlay {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 24px;
+      background: linear-gradient(180deg, transparent 35%, rgba(12,24,27,0.84) 100%);
+    }
+
+    .footer { background: var(--deep); color: #f6f4ef; padding: 64px 0 36px; }
+    .footer__grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+    .footer__logo { height: 54px; width: 54px; border-radius: 50%; object-fit: cover; margin-bottom: 12px; }
+    .footer__muted { color: #c7d4d6; font-size: 0.92rem; }
+    .footer ul { list-style: none; display: grid; gap: 8px; margin-top: 10px; }
+    .footer a { color: #f6f4ef; text-decoration: none; font-size: 0.92rem; }
+    .footer__bottom { margin-top: 36px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); color: #b6c5c8; }
+
+    .wa-float {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: #25d366;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.2);
+    }
+
+    @media (max-width: 920px) {
+      .nav { display: none; }
+      .split, .bento, .deep-grid, .booking-box, .faq-layout, .guide-grid, .footer__grid { grid-template-columns: 1fr; }
+      .cards-4, .amenities { grid-template-columns: 1fr 1fr; }
+      .bento__wide { grid-row: auto; min-height: 300px; }
+    }
+    .galeria { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+    .videos { display: flex; flex-wrap: wrap; gap: 16px; justify-content: center; margin-top: 36px; }
+    .videos figure { width: min(300px, 100%); }
+    .galeria img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; border-radius: var(--radius-card); }
+    .videos video { width: 100%; aspect-ratio: 3/4; object-fit: cover; display: block; border-radius: var(--radius-card); background: #000; }
+    figcaption { font-size: 0.88rem; margin-top: 6px; }
+    @media (max-width: 920px) { .galeria { grid-template-columns: repeat(2, minmax(0, 1fr)); } .form-grid { grid-template-columns: 1fr; } .booking-box { padding: 20px; } .booking-box > * { min-width: 0; } .collage__inset { right: 0; } }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <a href="#topo" class="brand">
+        <img src="assets/logo.png" alt="Casa Brisamar Carneiros" class="brand__logo" />
+        <span class="brand__name">Casa Brisamar</span>
+      </a>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#a-casa">A casa</a>
+        <a href="#espacos">Espaços</a>
+        <a href="#galeria">Galeria</a>
+        <a href="#destaques">Destaques</a>
+        <a href="#localizacao">Localização</a>
+        <a href="#faq">Dúvidas</a>
+      </nav>
+      <a href="#reservar" class="btn btn--primary">Reservar</a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <section class="hero">
+      <div class="hero__overlay"></div>
+      <div class="container hero__content">
+        <p class="eyebrow">Village V • Praia dos Carneiros • Tamandaré - PE</p>
+        <h1>A brisa de Carneiros, a poucos passos do lazer</h1>
+        <p class="hero__subtitle">
+          Casa de 2 pavimentos com 4 suítes climatizadas, garagem para 6 carros e até 12 hóspedes em frente ao Acquaventura.
+        </p>
+        <div class="hero__actions">
+          <a href="#reservar" class="btn btn--primary">Solicitar disponibilidade</a>
+          <a href="https://wa.me/5581999475041?text=Ol%C3%A1!%20Gostaria%20de%20informações%20sobre%20a%20Casa%20Brisamar%20Carneiros." target="_blank" rel="noopener" class="btn btn--ghost">
+            Falar no WhatsApp
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section id="a-casa" class="section section--sand">
+      <div class="container split">
+        <div class="collage">
+          <img src="assets/fachada.jpg" alt="Fachada da Casa Brisamar Carneiros" class="collage__main rounded-organic" />
+          <img src="assets/suite.jpg" alt="Suíte climatizada com enxoval" class="collage__inset rounded-card" />
+        </div>
+        <div class="split__text">
+          <p class="eyebrow">Seu refúgio no litoral sul</p>
+          <h2>Acorde em Carneiros com espaço para toda a família</h2>
+          <p>
+            Projetada para reunir até 12 pessoas com conforto, a Casa Brisamar combina varanda climatizada, área gourmet completa e acesso rápido às comodidades do condomínio.
+          </p>
+          <p>
+            Ideal para temporadas, feriados prolongados e viradas de ano com praticidade do início ao fim.
+          </p>
+          <a href="#espacos" class="text-link">Conhecer os espaços →</a>
+        </div>
+      </div>
+
+      <div class="container amenities">
+        <div class="amenity"><strong>4 suítes climatizadas</strong><span>Enxoval e conforto térmico</span></div>
+        <div class="amenity"><strong>Garagem para 6 carros</strong><span>Praticidade para grupos</span></div>
+        <div class="amenity"><strong>Área gourmet</strong><span>Churrasqueira e apoio</span></div>
+        <div class="amenity"><strong>Até 12 hóspedes</strong><span>2 pavimentos bem distribuídos</span></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Veja a casa antes de vir</h2>
+          <p>Varanda, cozinha equipada, área de convivência e piscina do condomínio.</p>
+        </div>
+        <div class="bento">
+          <figure class="bento__item bento__wide rounded-organic">
+            <img src="assets/area-gourmet.jpg" alt="Área gourmet com mesa, sofá e teto de madeira" />
+            <figcaption>Área gourmet e convivência</figcaption>
+          </figure>
+          <figure class="bento__item rounded-card">
+            <img src="assets/cozinha.jpg" alt="Cozinha planejada com eletrodomésticos" />
+            <figcaption>Cozinha completa</figcaption>
+          </figure>
+          <figure class="bento__item rounded-card">
+            <img src="assets/piscina.jpg" alt="Piscina e estrutura do condomínio" />
+            <figcaption>Lazer no condomínio</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="espacos" class="section section--sand">
+      <div class="container">
+        <div class="section__head">
+          <h2>Escolha o que importa na sua estadia</h2>
+          <p>Ambientes pensados para descanso, refeições em grupo e dias de praia.</p>
+        </div>
+        <div class="cards-4">
+          <article class="media-card">
+            <img src="assets/suite.jpg" alt="Suítes climatizadas" />
+            <div class="media-card__body">
+              <h3>4 suítes climatizadas</h3>
+              <p>Ar-condicionado, armários e roupa de cama completa.</p>
+            </div>
+          </article>
+          <article class="media-card">
+            <img src="assets/area-gourmet.jpg" alt="Varanda e área gourmet" />
+            <div class="media-card__body">
+              <h3>Varanda e gourmet</h3>
+              <p>Espaço climatizado com churrasqueira e lavabo de apoio.</p>
+            </div>
+          </article>
+          <article class="media-card">
+            <img src="assets/cozinha.jpg" alt="Cozinha equipada" />
+            <div class="media-card__body">
+              <h3>Cozinha equipada</h3>
+              <p>Geladeira, forno, micro-ondas e utensílios do dia a dia.</p>
+            </div>
+          </article>
+          <article class="media-card">
+            <img src="assets/fachada.jpg" alt="2 pavimentos e garagem" />
+            <div class="media-card__body">
+              <h3>2 pavimentos</h3>
+              <p>Garagem para 6 carros e capacidade para 12 pessoas.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Mais fotos e vídeos</h2>
+          <p>A casa, o condomínio e a região.</p>
+        </div>
+        <div class="galeria">
+          <figure><a href="assets/galeria-01.jpg" target="_blank"><img src="assets/galeria-01.jpg" alt="Suíte com TV" loading="lazy" /></a><figcaption>Suíte com TV</figcaption></figure>
+          <figure><a href="assets/galeria-02.jpg" target="_blank"><img src="assets/galeria-02.jpg" alt="Suíte climatizada" loading="lazy" /></a><figcaption>Suíte climatizada</figcaption></figure>
+          <figure><a href="assets/galeria-04.jpg" target="_blank"><img src="assets/galeria-04.jpg" alt="Banheiro da suíte" loading="lazy" /></a><figcaption>Banheiro da suíte</figcaption></figure>
+          <figure><a href="assets/galeria-05.jpg" target="_blank"><img src="assets/galeria-05.jpg" alt="Área gourmet com vista para o jardim" loading="lazy" /></a><figcaption>Área gourmet com vista para o jardim</figcaption></figure>
+          <figure><a href="assets/galeria-06.jpg" target="_blank"><img src="assets/galeria-06.jpg" alt="Churrasqueira e bancada" loading="lazy" /></a><figcaption>Churrasqueira e bancada</figcaption></figure>
+          <figure><a href="assets/galeria-07.jpg" target="_blank"><img src="assets/galeria-07.jpg" alt="Piscina infantil" loading="lazy" /></a><figcaption>Piscina infantil</figcaption></figure>
+          <figure><a href="assets/galeria-08.jpg" target="_blank"><img src="assets/galeria-08.jpg" alt="Parquinho" loading="lazy" /></a><figcaption>Parquinho</figcaption></figure>
+          <figure><a href="assets/galeria-09.jpg" target="_blank"><img src="assets/galeria-09.jpg" alt="Campo de futebol" loading="lazy" /></a><figcaption>Campo de futebol</figcaption></figure>
+          <figure><a href="assets/galeria-10.jpg" target="_blank"><img src="assets/galeria-10.jpg" alt="Capela de São Benedito" loading="lazy" /></a><figcaption>Capela de São Benedito</figcaption></figure>
+          <figure><a href="assets/galeria-11.jpg" target="_blank"><img src="assets/galeria-11.jpg" alt="Passeio de barco" loading="lazy" /></a><figcaption>Passeio de barco</figcaption></figure>
+          <figure><a href="assets/galeria-12.jpg" target="_blank"><img src="assets/galeria-12.jpg" alt="Arrecifes de Carneiros" loading="lazy" /></a><figcaption>Arrecifes de Carneiros</figcaption></figure>
+          <figure><a href="assets/galeria-13.jpg" target="_blank"><img src="assets/galeria-13.jpg" alt="Acquaventura, em frente ao condomínio" loading="lazy" /></a><figcaption>Acquaventura, em frente ao condomínio</figcaption></figure>
+        </div>
+        <div class="videos">
+          <figure><video src="assets/video-varanda.mp4" poster="assets/video-varanda.jpg" controls muted playsinline preload="none"></video><figcaption>Vista da varanda</figcaption></figure>
+          <figure><video src="assets/video-piscina.mp4" poster="assets/video-piscina.jpg" controls muted playsinline preload="none"></video><figcaption>Piscina do condomínio</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="destaques" class="section section--deep">
+      <div class="container">
+        <div class="section__head section__head--light">
+          <p class="eyebrow eyebrow--gold">Temporada & Réveillon 2027</p>
+          <h2>Dias de sol, mesa posta e descanso sem pressa</h2>
+          <p>Garanta datas antecipadas direto com a administração da casa.</p>
+        </div>
+        <div class="deep-grid">
+          <img src="assets/praia-carneiros.jpg" alt="Praia dos Carneiros e capela" class="deep-grid__hero rounded-organic" />
+          <div class="deep-grid__side">
+            <img src="assets/area-gourmet.jpg" alt="Mesa posta na área gourmet" class="rounded-card" />
+            <img src="assets/piscina.jpg" alt="Piscina do condomínio" class="rounded-card" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reservar" class="section">
+      <div class="container booking-box">
+        <img src="assets/piscina.jpg" alt="Área de lazer próxima à casa" class="booking-box__img rounded-organic" />
+        <form id="reservaForm" class="booking-box__form">
+          <p class="eyebrow">Sem intermediários</p>
+          <h2>Reserve direto com a Casa Brisamar</h2>
+          <p>Escolha o período aproximado e envie sua solicitação pelo WhatsApp.</p>
+          <div class="form-grid">
+            <label>
+              Entrada
+              <input type="date" id="checkin" required />
+            </label>
+            <label>
+              Saída
+              <input type="date" id="checkout" required />
+            </label>
+            <label>
+              Hóspedes
+              <select id="guests">
+                <option value="Até 6 pessoas">Até 6 pessoas</option>
+                <option value="7 a 10 pessoas">7 a 10 pessoas</option>
+                <option value="Até 12 pessoas (capacidade máxima)">Até 12 pessoas</option>
+              </select>
+            </label>
+            <label>
+              Período / Pacote
+              <select id="package">
+                <option value="Temporada / Diárias">Temporada / Diárias</option>
+                <option value="Réveillon 2027">Réveillon 2027</option>
+                <option value="Feriado / Final de semana">Feriado / Final de semana</option>
+              </select>
+            </label>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full">Pedir reserva no WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="faq" class="section section--sand">
+      <div class="container faq-layout">
+        <div>
+          <h2>Antes de fazer a mala</h2>
+          <p>Não achou o que precisava? Fale direto com o atendimento no WhatsApp.</p>
+          <a href="https://wa.me/5581999475041" target="_blank" rel="noopener" class="text-link">Perguntar no WhatsApp →</a>
+        </div>
+        <div class="faq-list">
+          <details open>
+            <summary>Quantas pessoas a casa acomoda?</summary>
+            <p>A casa conta com 2 pavimentos, 4 suítes climatizadas e acomoda confortavelmente até 12 pessoas.</p>
+          </details>
+          <details>
+            <summary>Há vaga de estacionamento?</summary>
+            <p>Sim, garagem com capacidade para até 6 carros, sujeita à organização interna do condomínio.</p>
+          </details>
+          <details>
+            <summary>Onde fica a localização exata?</summary>
+            <p>No condomínio Village V, em Carneiros (Tamandaré - PE), em frente ao parque Acquaventura.</p>
+          </details>
+          <details>
+            <summary>Como confirmar valores e regras de pet/check-in?</summary>
+            <p>Valores, horários de entrada/saída e políticas do condomínio são confirmados diretamente via WhatsApp (81) 99947-5041.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="localizacao" class="section">
+      <div class="container">
+        <div class="section__head">
+          <h2>Planeje sua viagem a Carneiros</h2>
+        </div>
+        <div class="guide-grid">
+          <a href="#reservar" class="guide-card">
+            <img src="assets/fachada.jpg" alt="Casa no Village V em Carneiros" />
+            <div class="guide-card__overlay">
+              <h3>Onde ficar em Carneiros</h3>
+              <p>Village V, 4 suítes e estrutura completa para grupos.</p>
+            </div>
+          </a>
+          <a href="#destaques" class="guide-card">
+            <img src="assets/praia-carneiros.jpg" alt="Passeios na Praia dos Carneiros" />
+            <div class="guide-card__overlay">
+              <h3>O que fazer em Tamandaré</h3>
+              <p>Praia dos Carneiros, capela histórica e lazer aquático.</p>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <img src="assets/logo.png" alt="Casa Brisamar Carneiros" class="footer__logo" />
+        <p class="footer__muted">Village V • Carneiros, Tamandaré – PE</p>
+        <p class="footer__muted">WhatsApp: (81) 99947-5041</p>
+        <p class="footer__muted">Instagram: @casa_brisamar_carneiros_</p>
+      </div>
+      <div>
+        <h4>Espaços</h4>
+        <ul>
+          <li><a href="#espacos">4 suítes climatizadas</a></li>
+          <li><a href="#espacos">Varanda e área gourmet</a></li>
+          <li><a href="#espacos">Cozinha equipada</a></li>
+          <li><a href="#espacos">2 pavimentos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>A casa</h4>
+        <ul>
+          <li><a href="#a-casa">Sobre a casa</a></li>
+          <li><a href="#destaques">Réveillon 2027</a></li>
+          <li><a href="#reservar">Reserva direta</a></li>
+          <li><a href="#faq">Perguntas frequentes</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="container footer__bottom">
+      <small>Casa Brisamar Carneiros — Tamandaré/PE. As fotografias dos ambientes representam a casa e o condomínio; peças promocionais da região são ilustrativas.</small>
+    </div>
+  </footer>
+
+  <a href="https://wa.me/5581999475041" target="_blank" rel="noopener" class="wa-float" aria-label="WhatsApp">WA</a>
+
+  <script>
+    document.getElementById("reservaForm")?.addEventListener("submit", (event) => {
+      event.preventDefault();
+      const checkin = document.getElementById("checkin").value || "a definir";
+      const checkout = document.getElementById("checkout").value || "a definir";
+      const guests = document.getElementById("guests").value;
+      const pkg = document.getElementById("package").value;
+
+      const msg =
+        `Olá! Gostaria de consultar disponibilidade na *Casa Brisamar Carneiros*:\n` +
+        `• Entrada: ${checkin}\n` +
+        `• Saída: ${checkout}\n` +
+        `• Hóspedes: ${guests}\n` +
+        `• Modalidade: ${pkg}`;
+
+      const url = `https://wa.me/5581999475041?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    });
+  </script>
+</body>
+</html>
